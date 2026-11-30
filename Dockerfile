@@ -1,4 +1,6 @@
 FROM node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+# bookworm-security fixes land before the base image is rebuilt; this layer takes them whenever it rebuilds (base bump or no_cache deploy)
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY package.json yarn.lock ./
 # Only the runtime dependencies: a smaller image exports and starts faster.
