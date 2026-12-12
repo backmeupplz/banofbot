@@ -187,8 +187,8 @@ async function voteQuery(bot, msg) {
     request = await request.save()
     await updateMessage(bot, request)
   } catch (err) {
-    console.error(err)
-    // Do nothing
+    // Only the stack: node-telegram-bot-api errors carry the request, bot token included
+    console.error((err && err.stack) || err)
   } finally {
     lock.release()
   }

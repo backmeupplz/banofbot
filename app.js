@@ -28,13 +28,17 @@ const { startPayload } = require('./helpers/promo')
 const { commandOf } = require('./helpers/command')
 const promos = require('./helpers/promos')
 
-global.Promise = require('bluebird')
-
-global.Promise.config({ cancellation: true })
+// node-telegram-bot-api's Bluebird needs cancellation for stopPolling({ cancel }) (handover below).
+// Only Bluebird itself: the MongoDB driver 7 subclasses the global Promise, which Bluebird forbids
+require('bluebird').config({ cancellation: true })
+// Bluebird only logged an unhandled rejection; mongoose 9 returns native promises, which would
+// crash the process, so keep logging them (the save().then() chains in helpers have no catch).
+// Only the stack: node-telegram-bot-api errors carry the request, bot token included
+process.on('unhandledRejection', (err) =>
+  console.error('Unhandled rejection', (err && err.stack) || err)
+)
 
 /** Setup mongoose */
-mongoose.Promise = require('bluebird')
-
 mongoose.connect(config.database, {
   socketTimeoutMS: 0,
   connectTimeoutMS: 0,
@@ -45,7 +49,7 @@ mongoose.connection.on('disconnected', () => {
     connectTimeoutMS: 0,
   })
 })
-// Mongoose 6 defaults to dropping unknown fields from query filters; keep v5's behavior
+// Keep unknown fields in query filters (findChatsWithNewcomers queries newcomers, not in the schema)
 mongoose.set('strictQuery', false)
 
 let timeoutOver = false
@@ -217,12 +221,9 @@ function handle(msg) {
         language.sendLanguage(bot, chat, false)
       } else if (isReply) {
         promo.used(msg.from.id)
-        try {
-          requests.startRequest(bot, msg)
-        } catch (err) {
-          console.error(err)
-          // Do nothing
-        }
+        requests
+          .startRequest(bot, msg)
+          .catch((err) => console.error((err && err.stack) || err))
       }
     })
     .catch(/** todo: handle error */)

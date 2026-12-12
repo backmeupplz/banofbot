@@ -30,7 +30,7 @@ async function isGroupAdmin(bot, msg) {
 
 /**
  * Logs a failed /promos or /privacy answer (429, no right to post, a closed
- * topic): a native rejection nobody catches would stop the bot
+ * topic) with the command it came from
  * @param {String} command Command that failed
  * @param {Error} err What went wrong
  */

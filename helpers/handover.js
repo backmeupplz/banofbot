@@ -44,15 +44,17 @@ async function pollWithHandover(start, stop, drain = async () => {}) {
     }, 1000)
     console.info('Holding the polling lock')
   }
+  // Stack only: the library's errors carry the bot token in their request URL
+  const logStack = (e) => console.error((e && e.stack) || e)
   let stopping = false
   const shutdown = async () => {
     if (stopping) return
     stopping = true
     clearInterval(beat)
     // Tugport kills the old container 30 s after SIGTERM
-    await Promise.race([stop(), sleep(10000)]).catch(console.error)
+    await Promise.race([stop(), sleep(10000)]).catch(logStack)
     if (lock && (await owner()) === me) await fs.unlink(lock).catch(() => {})
-    await Promise.race([drain(), sleep(15000)]).catch(console.error)
+    await Promise.race([drain(), sleep(15000)]).catch(logStack)
     process.exit(0)
   }
   process.once('SIGTERM', shutdown)
