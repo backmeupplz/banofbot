@@ -17,9 +17,9 @@
   integrity sha512-k1kpe/n+l8pQW3pgxjRZQbnesfk1DSQpVV7pQ98VEe0EtK4LD79cFg576z6epzA/5WsKv5Gm866TD2tkH2+kvA==
 
 "@mongodb-js/saslprep@^1.5.0":
-  version "1.6.6"
-  resolved "https://registry.yarnpkg.com/@mongodb-js/saslprep/-/saslprep-1.6.6.tgz#bc7d49fb7eb07d8b9918e0de657cb7bc623fa482"
-  integrity sha512-8YBBSPM/akRk9Rw8UKWfI4v9vLsNVWq+93+Wp6eI4VW8gORXvht99dVQtAk7O5pX0YIxEMfXXi4XLIrJal7h6g==
+  version "1.6.7"
+  resolved "https://registry.yarnpkg.com/@mongodb-js/saslprep/-/saslprep-1.6.7.tgz#6bdcf7796426f945d519dd945dbaea276477dd28"
+  integrity sha512-yImKTTk4NWb4y8fUMg7tIQ6IZ3my4IFv3WatQzvW6wniBrMcD5kyfPzM8xo00aZsFYLFPTb3vLrTVKJEGf9B3w==
   dependencies:
     sparse-bitfield "^3.0.3"
 
@@ -61,9 +61,9 @@ acorn@^7.1.1:
   integrity sha512-nQyp0o1/mNdbTO1PO6kHkwSrmgZ0MT/jCCpNiwbUjGoRN4dlBhqJtoQuCnEOKzgTVwg0ZWiCoQy6SxMebQVh8A==
 
 ajv@^6.10.0, ajv@^6.10.2, ajv@^6.12.3:
-  version "6.15.0"
-  resolved "https://registry.yarnpkg.com/ajv/-/ajv-6.15.0.tgz#07e982c74626167aa7a2495c53817892d7139492"
-  integrity sha512-fgFx7Hfoq60ytK2c7DhnF8jIvzYgOMxfugjLOSMHjLIPgenqa7S7oaagATUq99mV6IYvN2tRmC0wnTYX6iPbMw==
+  version "6.15.1"
+  resolved "https://registry.yarnpkg.com/ajv/-/ajv-6.15.1.tgz#5dd2a3480203301b1f312a5e3c8a010844507430"
+  integrity sha512-mKs4JNcB+u0Oc33E0AWfBgLCy4SCWKhJHBgpwxem9SwAR4x7AOPWdz/3qhAOQdyNMDMgyE6TttQD7uacwzYj3w==
   dependencies:
     fast-deep-equal "^3.1.1"
     fast-json-stable-stringify "^2.0.0"
